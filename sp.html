@@ -1,0 +1,4711 @@
+<html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATHLORA | Sports Academy</title>
+
+<style>
+:root {
+    --green:#245b45;
+    --dark:#173d30;
+    --sage:#dce9df;
+    --sage2:#edf4ee;
+    --cream:#f8f7f0;
+    --white:#ffffff;
+    --gold:#c7a96b;
+    --text:#283d33;
+    --muted:#7c8c81;
+    --border:#e5eae3;
+    --shadow:0 12px 35px rgba(32,70,49,.08);
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+html {scroll-behavior:smooth;}
+
+body {
+    background:var(--cream);
+    color:var(--text);
+    line-height:1.6;
+}
+
+button,input,select {font:inherit;}
+button {cursor:pointer;}
+
+a {text-decoration:none;color:inherit;}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline:2px solid var(--gold);
+    outline-offset:3px;
+}
+
+.navbar {
+    background:rgba(255,255,255,.96);
+    padding:17px 7%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    position:sticky;
+    top:0;
+    z-index:100;
+    box-shadow:0 3px 18px #00000009;
+}
+
+.logo {
+    font-size:27px;
+    font-weight:900;
+    letter-spacing:2px;
+    color:var(--green);
+}
+
+.nav-links {
+    display:flex;
+    align-items:center;
+    gap:23px;
+}
+
+.nav-links a,
+.dropbtn {
+    border:none;
+    background:none;
+    color:var(--text);
+    font-size:14px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.nav-links a:hover,
+.dropbtn:hover {color:var(--gold);}
+
+.dropdown {position:relative;}
+
+.dropdown-content {
+    display:none;
+    position:absolute;
+    top:30px;
+    left:0;
+    min-width:190px;
+    background:white;
+    border-radius:12px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+    padding:8px;
+}
+
+.dropdown:hover .dropdown-content,
+.dropdown:focus-within .dropdown-content {display:block;}
+
+.dropdown-content a {
+    display:block;
+    padding:10px 12px;
+    border-radius:7px;
+}
+
+.dropdown-content a:hover {background:var(--sage2);}
+
+.btn {
+    background:var(--green);
+    color:white;
+    border:1px solid var(--green);
+    border-radius:8px;
+    padding:12px 23px;
+    font-weight:700;
+    display:inline-block;
+    transition:all .3s ease;
+}
+
+.btn:hover {
+    background:var(--dark);
+    transform:translateY(-3px);
+    box-shadow:0 8px 18px #173d3025;
+}
+
+.btn-light {
+    background:white;
+    color:var(--green);
+    border:1px solid var(--border);
+}
+
+.btn-light:hover {
+    background:var(--sage2);
+    color:var(--dark);
+}
+
+.menu-toggle {
+    display:none;
+    border:none;
+    background:none;
+    font-size:27px;
+    color:var(--green);
+}
+
+.page {
+    display:none;
+    min-height:75vh;
+    animation:pageIn .45s ease;
+}
+
+.page.active {display:block;}
+
+@keyframes pageIn {
+    from {opacity:0;transform:translateY(8px);}
+    to {opacity:1;transform:translateY(0);}
+}
+
+.hero {
+    min-height:610px;
+    display:flex;
+    align-items:center;
+    padding:90px 8%;
+    background:
+    linear-gradient(90deg,rgba(13,43,31,.92),rgba(13,43,31,.40)),
+    url("https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=1600")
+    center/cover;
+    color:white;
+}
+
+.hero-content {max-width:680px;}
+
+.hero-tag {
+    color:#e7d4a8;
+    letter-spacing:3px;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.hero h1 {
+    font-size:clamp(42px,6vw,75px);
+    line-height:1.1;
+    margin:20px 0;
+}
+
+.hero p {
+    color:#e6eee8;
+    max-width:570px;
+    font-size:17px;
+    margin-bottom:30px;
+}
+
+.section {
+    padding:75px 8%;
+}
+
+.heading {
+    text-align:center;
+    margin-bottom:42px;
+}
+
+.heading span {
+    color:var(--gold);
+    font-size:12px;
+    font-weight:bold;
+    letter-spacing:3px;
+}
+
+.heading h2 {
+    color:var(--dark);
+    font-size:35px;
+    margin:8px 0;
+}
+
+.heading p {color:var(--muted);}
+
+.grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:24px;
+}
+
+.card {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 5px 20px #00000006;
+    transition:all .35s ease;
+}
+
+.card:hover {
+    transform:translateY(-7px);
+    box-shadow:var(--shadow);
+}
+
+.card img {
+    width:100%;
+    height:195px;
+    object-fit:cover;
+}
+
+.card-body {padding:23px;}
+
+.card h3 {
+    color:var(--dark);
+    margin-bottom:8px;
+}
+
+.card p {
+    color:var(--muted);
+    font-size:14px;
+    margin-bottom:15px;
+}
+
+.stats {
+    background:var(--dark);
+    color:white;
+    padding:42px 8%;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    text-align:center;
+    gap:20px;
+}
+
+.stats h2 {
+    font-size:36px;
+    color:#c8dfc9;
+}
+
+.stats p {color:#d1ded5;}
+
+.feature-card {
+    background:var(--sage2);
+    padding:28px;
+    border-radius:14px;
+    transition:.3s;
+}
+
+.feature-card:hover {
+    transform:translateY(-5px);
+    background:var(--sage);
+}
+
+.feature-card h3 {color:var(--green);}
+
+/* SPORTS */
+
+.sport-detail {
+    max-width:900px;
+    margin:auto;
+    background:white;
+    padding:35px;
+    border-radius:18px;
+    box-shadow:var(--shadow);
+}
+
+.sport-detail img {
+    width:100%;
+    height:320px;
+    object-fit:cover;
+    border-radius:12px;
+}
+
+/* PACKAGES */
+
+.package-price {
+    color:var(--green);
+    font-size:27px;
+    font-weight:bold;
+    margin:12px 0;
+}
+.facilities {
+    padding-left:20px;
+    color:var(--muted);
+    font-size:14px;
+    margin-bottom:17px;
+}
+
+.package-label {
+    display:inline-block;
+    background:var(--sage2);
+    color:var(--green);
+    padding:5px 12px;
+    border-radius:30px;
+    font-size:12px;
+    font-weight:bold;
+}
+
+/* CALCULATOR */
+
+.calculator-area {
+    padding:65px 7%;
+    background:var(--cream);
+}
+
+.calculator-layout {
+    max-width:1150px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:1.55fr .85fr;
+    gap:25px;
+    align-items:start;
+}
+
+.calc-main,
+.calc-summary {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:30px;
+    box-shadow:var(--shadow);
+}
+
+.calc-title {
+    margin-bottom:25px;
+}
+
+.calc-title h2 {
+    color:var(--dark);
+    font-size:25px;
+}
+
+.calc-title p {
+    color:var(--muted);
+    font-size:14px;
+}
+
+.calc-label {
+    font-size:14px;
+    font-weight:bold;
+    color:var(--dark);
+    margin:22px 0 13px;
+    display:block;
+}
+
+.sport-options {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:13px;
+}
+
+.sport-option {
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:15px;
+    display:flex;
+    align-items:center;
+    gap:11px;
+    background:#fff;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.sport-option:hover {
+    border-color:var(--green);
+    transform:translateY(-2px);
+}
+
+.sport-option.selected {
+    border:1.5px solid var(--green);
+    background:var(--sage2);
+}
+
+.sport-option input {
+    accent-color:var(--green);
+    width:17px;
+    height:17px;
+    margin:0;
+}
+
+.sport-option strong {
+    display:block;
+    font-size:14px;
+    color:var(--dark);
+}
+
+.sport-option small {
+    color:var(--muted);
+    font-size:12px;
+}
+
+.package-options {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+}
+
+.package-choice {
+    border:1px solid var(--border);
+    padding:16px 10px;
+    border-radius:12px;
+    text-align:center;
+    background:white;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.package-choice:hover {
+    border-color:var(--green);
+    transform:translateY(-3px);
+}
+
+.package-choice.active {
+    border:2px solid var(--green);
+    background:var(--sage2);
+}
+
+.package-choice strong {
+    display:block;
+    color:var(--dark);
+}
+
+.package-choice span {
+    font-size:12px;
+    color:var(--muted);
+}
+
+.duration-options {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+}
+
+.duration-btn {
+    padding:11px 5px;
+    border:1px solid var(--border);
+    background:white;
+    color:var(--text);
+    border-radius:9px;
+    transition:.25s;
+}
+
+.duration-btn.active {
+    background:var(--green);
+    color:white;
+    border-color:var(--green);
+}
+
+.calc-summary {
+    background:var(--sage2);
+    border:1px solid #dce9dd;
+    position:sticky;
+    top:100px;
+}
+
+.summary-top {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:20px;
+}
+
+.summary-top h3 {color:var(--dark);}
+
+.summary-icon {
+    background:white;
+    padding:10px;
+    border-radius:10px;
+    color:var(--green);
+    font-size:19px;
+}
+
+.summary-line {
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    margin:15px 0;
+    font-size:14px;
+    color:var(--muted);
+}
+
+.summary-line strong {color:var(--dark);}
+
+.summary-divider {
+    border-top:1px dashed #c7d8ca;
+    margin:20px 0;
+}
+
+.summary-total {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    color:var(--dark);
+    font-weight:bold;
+    font-size:17px;
+}
+
+.summary-total strong {
+    font-size:25px;
+    color:var(--green);
+}
+
+.discount-note {
+    background:white;
+    color:var(--green);
+    border-radius:9px;
+    padding:10px;
+    font-size:12px;
+    margin:18px 0;
+}
+
+.calc-summary .btn {
+    width:100%;
+    text-align:center;
+}
+
+/* FORMS */
+
+.form-container {
+    max-width:650px;
+    margin:40px auto;
+    padding:35px;
+    background:white;
+    border-radius:17px;
+    box-shadow:var(--shadow);
+}
+
+.form-container h2 {
+    color:var(--dark);
+    margin-bottom:8px;
+}
+
+.form-container p {
+    color:var(--muted);
+    margin-bottom:25px;
+}
+
+.form-group {
+    margin-bottom:18px;
+}
+
+.form-group label {
+    display:block;
+    color:var(--dark);
+    font-weight:bold;
+    font-size:13px;
+    margin-bottom:7px;
+}
+
+.form-group input,
+.form-group select {
+    width:100%;
+    padding:13px;
+    border:1px solid var(--border);
+    border-radius:9px;
+    background:white;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color:var(--green);
+    outline:none;
+}
+
+.form-container .btn {
+    width:100%;
+}
+
+/* SOCIAL LOGIN */
+
+.social-login {
+    display:grid;
+    gap:12px;
+    margin-top:20px;
+}
+
+.social-btn {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:9px;
+    padding:13px;
+    color:var(--text);
+    font-weight:bold;
+    transition:.3s;
+}
+
+.social-btn:hover {
+    background:var(--sage2);
+    border-color:var(--green);
+}
+
+/* DASHBOARD */
+
+.dashboard-header {
+    background:var(--dark);
+    color:white;
+    padding:35px 7%;
+}
+
+.dashboard-header h1 {font-size:32px;}
+
+.dashboard-header p {color:#d1ded5;}
+
+.dashboard-content {
+    padding:45px 7%;
+}
+
+.dashboard-card {
+    background:white;
+    border:1px solid var(--border);
+    padding:23px;
+    border-radius:14px;
+    box-shadow:var(--shadow);
+}
+
+.dashboard-card h3 {
+    color:var(--green);
+    margin-bottom:8px;
+}
+
+.dashboard-card .number {
+    font-size:30px;
+    font-weight:bold;
+    color:var(--dark);
+}
+
+/* TABLES */
+
+.table-wrap {
+    overflow-x:auto;
+    background:white;
+    border-radius:12px;
+    box-shadow:var(--shadow);
+}
+
+table {
+    width:100%;
+    border-collapse:collapse;
+    min-width:600px;
+}
+
+th,td {
+    padding:15px;
+    text-align:left;
+    border-bottom:1px solid var(--border);
+    font-size:14px;
+}
+
+th {
+    background:var(--sage2);
+    color:var(--dark);
+}
+
+td {color:var(--text);}
+
+/* ATTENDANCE */
+
+.attendance-page {
+    background:#e8eee9;
+    min-height:100vh;
+    padding:45px 7%;
+}
+
+.attendance-heading {
+    background:var(--dark);
+    color:white;
+    padding:30px;
+    border-radius:15px;
+    margin-bottom:25px;
+}
+
+.attendance-heading p {color:#d1ded5;}
+
+.attendance-section {
+    background:white;
+    padding:25px;
+    border-radius:14px;
+    margin-bottom:25px;
+    box-shadow:var(--shadow);
+}
+
+.attendance-section h3 {
+    color:var(--green);
+    margin-bottom:15px;
+}
+
+.status-present {
+    color:#24734b;
+    font-weight:bold;
+}
+
+.status-absent {
+    color:#b44747;
+    font-weight:bold;
+}
+
+/* HOMEWORK */
+
+.homework-card {
+    background:white;
+    padding:22px;
+    border-radius:13px;
+    border:1px solid var(--border);
+    box-shadow:var(--shadow);
+}
+
+.homework-card h3 {color:var(--green);}
+
+.homework-card p {
+    color:var(--muted);
+    margin:8px 0;
+}
+
+.homework-card label {
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-top:15px;
+}
+
+/* REPORTS */
+
+.report-card {
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:var(--shadow);
+    border:1px solid var(--border);
+}
+
+.report-card h3 {
+    color:var(--dark);
+    margin-bottom:15px;
+}
+
+.progress-track {
+    background:var(--sage);
+    height:10px;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.progress-fill {
+    background:var(--green);
+    height:100%;
+    border-radius:20px;
+}
+
+.report-number {
+    font-size:30px;
+    font-weight:bold;
+    color:var(--green);
+}
+
+/* FOOTER */
+
+footer {
+    background:var(--dark);
+    color:white;
+    padding:45px 8%;
+    text-align:center;
+}
+
+footer p {
+    color:#d1ded5;
+    font-size:13px;
+    margin-top:10px;
+}
+.calc-summary {
+    background:var(--sage2);
+    border:1px solid #dce9dd;
+    position:sticky;
+    top:100px;
+}
+
+.summary-divider {
+    border:0;
+    border-top:1px solid #d6e2d7;
+    margin:20px 0;
+}
+
+.discount-box {
+    background:white;
+    border:1px dashed #8aaa91;
+    border-radius:10px;
+    padding:14px;
+    color:var(--green);
+    font-size:13px;
+    margin:18px 0;
+}
+
+.total-box {
+    background:var(--green);
+    color:white;
+    border-radius:14px;
+    padding:22px;
+    margin-top:20px;
+}
+
+.total-box p {
+    color:#dce9df;
+    font-size:13px;
+}
+
+.total-box h2 {
+    font-size:32px;
+    margin-top:5px;
+}
+
+.calc-summary .btn {
+    width:100%;
+    margin-top:17px;
+    background:var(--dark);
+}
+
+.notice {
+    padding:14px 17px;
+    border-radius:10px;
+    margin:15px 0;
+    font-size:13px;
+}
+
+.notice.info {
+    background:#edf4ee;
+    color:var(--dark);
+    border:1px solid #dce9df;
+}
+
+.notice.warning {
+    background:#fff6e7;
+    color:#77531e;
+}
+
+.page-shell {
+    padding:55px 7%;
+}
+
+.page-title {
+    margin-bottom:30px;
+}
+
+.page-title h1 {
+    color:var(--dark);
+    font-size:34px;
+}
+
+.page-title p {
+    color:var(--muted);
+}
+
+.toolbar {
+    background:white;
+    padding:22px;
+    border-radius:14px;
+    box-shadow:var(--shadow);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:25px;
+}
+
+.toolbar select,
+.toolbar input {
+    padding:11px 13px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    background:white;
+    color:var(--text);
+}
+
+.stat-card {
+    background:white;
+    padding:23px;
+    border-radius:14px;
+    border:1px solid var(--border);
+    box-shadow:var(--shadow);
+}
+
+.stat-card h2 {
+    font-size:28px;
+    color:var(--green);
+}
+
+.stat-card p {
+    color:var(--muted);
+    font-size:13px;
+}
+
+.donut-wrap {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.donut {
+    width:155px;
+    height:155px;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    position:relative;
+    background:conic-gradient(var(--green) 0 75%,var(--sage) 75% 100%);
+}
+
+.donut:before {
+    content:"";
+    position:absolute;
+    width:112px;
+    height:112px;
+    background:white;
+    border-radius:50%;
+}
+
+.donut span {
+    position:relative;
+    z-index:1;
+    font-size:25px;
+    font-weight:bold;
+    color:var(--dark);
+}
+
+.legend {
+    display:grid;
+    gap:10px;
+}
+
+.legend-item {
+    display:flex;
+    align-items:center;
+    gap:9px;
+    font-size:13px;
+    color:var(--muted);
+}
+
+.legend-dot {
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:var(--green);
+}
+
+.bar-chart {
+    display:flex;
+    align-items:end;
+    gap:15px;
+    height:190px;
+    padding:15px 5px 0;
+    border-bottom:1px solid var(--border);
+}
+
+.bar-item {
+    flex:1;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:end;
+    align-items:center;
+    gap:8px;
+}
+
+.bar {
+    width:70%;
+    max-width:45px;
+    background:linear-gradient(180deg,#7eaa8b,var(--green));
+    border-radius:7px 7px 0 0;
+    min-height:5px;
+    transition:height .4s ease;
+}
+
+.bar-item small {
+    color:var(--muted);
+    font-size:11px;
+}
+
+.chart-legend {
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-top:15px;
+    font-size:12px;
+    color:var(--muted);
+}
+
+.chart-legend span {
+    display:flex;
+    align-items:center;
+    gap:6px;
+}
+
+.chart-legend i {
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    background:var(--green);
+}
+
+.empty-state {
+    padding:35px;
+    text-align:center;
+    color:var(--muted);
+    background:white;
+    border:1px dashed var(--border);
+    border-radius:12px;
+}
+
+.hidden {
+    display:none !important;
+}
+
+footer {
+    background:var(--dark);
+    color:white;
+    padding:45px 8%;
+    text-align:center;
+}
+
+footer p {
+    color:#d1ded5;
+    font-size:13px;
+    margin-top:10px;
+}
+
+@media(max-width:950px) {
+    .nav-links {gap:12px;}
+    .calculator-layout {grid-template-columns:1fr;}
+    .calc-summary {position:static;}
+}
+
+@media(max-width:850px) {
+    .menu-toggle {display:block;}
+
+    .nav-links {
+        display:none;
+        position:absolute;
+        top:70px;
+        left:0;
+        right:0;
+        background:white;
+        padding:20px 7%;
+        flex-direction:column;
+        align-items:flex-start;
+        box-shadow:var(--shadow);
+    }
+
+    .nav-links.open {display:flex;}
+
+    .dropdown-content {
+        position:static;
+        box-shadow:none;
+        border:1px solid var(--border);
+        margin-top:8px;
+    }
+
+    .dropdown:hover .dropdown-content {display:block;}
+
+    .hero {min-height:520px;}
+}
+
+@media(max-width:550px) {
+    .navbar {padding:15px 5%;}
+    .logo {font-size:22px;}
+    .hero {padding:65px 6%;min-height:500px;}
+    .hero h1 {font-size:43px;}
+    .section {padding:50px 6%;}
+    .heading h2 {font-size:28px;}
+    .sport-options {grid-template-columns:1fr;}
+    .package-options {grid-template-columns:1fr;}
+    .duration-options {grid-template-columns:repeat(2,1fr);}
+    .calc-main,.calc-summary {padding:20px;}
+    .page-shell {padding:35px 5%;}
+    .toolbar {padding:16px;}
+    .donut {width:125px;height:125px;}
+    .donut:before {width:90px;height:90px;}
+}
+/* SPORTS DEPARTMENT CARDS */
+
+.sports-department-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.department-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 25px;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.3s;
+    color: var(--text);
+}
+
+.department-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+    border-color: var(--green);
+}
+
+.department-card span {
+    font-size: 35px;
+}
+
+.department-card h3 {
+    margin: 12px 0 5px;
+    color: var(--dark);
+}
+
+.department-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.department-menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.department-menu button {
+    background: var(--sage2);
+    color: var(--dark);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 12px 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.department-menu button:hover {
+    background: var(--green);
+    color: white;
+}
+
+#sportDashboard {
+    margin-top: 25px;
+}
+
+/* ==============================
+   ATHLETE PROGRESS PASSPORT
+============================== */
+
+.passport-header {
+    background: linear-gradient(135deg, #173d30, #245b45);
+    color: white;
+    padding: 40px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+}
+
+.passport-header span {
+    color: #dce9df;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.passport-header h1 {
+    font-size: 32px;
+    margin: 12px 0;
+}
+
+.passport-header p {
+    color: #e4eee7;
+    margin: 0;
+}
+
+.passport-search {
+    background: #edf4ee;
+    padding: 25px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+}
+
+.passport-search h2 {
+    color: #173d30;
+    margin-bottom: 15px;
+}
+
+.passport-search select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbdace;
+    border-radius: 9px;
+    margin-bottom: 15px;
+    font-size: 15px;
+}
+
+.passport-search button {
+    background: #245b45;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.passport-search button:hover {
+    background: #173d30;
+    transform: translateY(-2px);
+}
+
+.passport-profile {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: #f8f7f0;
+    padding: 25px;
+    border-radius: 16px;
+    margin-bottom: 22px;
+    border: 1px solid #dce9df;
+}
+
+.passport-avatar {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background: #245b45;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.passport-profile h2 {
+    color: #173d30;
+    margin-bottom: 7px;
+}
+
+.passport-profile p {
+    color: #66776b;
+    margin: 4px 0;
+}
+
+.passport-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.passport-card {
+    background: white;
+    padding: 23px;
+    border-radius: 15px;
+    border: 1px solid #e1e9e2;
+    box-shadow: 0 4px 15px rgba(23, 61, 48, 0.05);
+    margin-bottom: 18px;
+}
+
+.passport-card h3 {
+    color: #245b45;
+    margin-bottom: 13px;
+}
+
+.passport-card strong {
+    color: #173d30;
+    font-size: 29px;
+}
+
+.passport-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.passport-card p {
+    color: #66776b;
+    line-height: 1.7;
+}
+
+.passport-history-item {
+    padding: 13px;
+    background: #edf4ee;
+    border-radius: 9px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.passport-badge {
+    display: inline-block;
+    background: #edf4ee;
+    color: #245b45;
+    padding: 10px 16px;
+    border-radius: 25px;
+    margin: 5px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+@media (max-width: 650px) {
+
+    .passport-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .passport-details {
+        grid-template-columns: 1fr;
+    }
+
+    .passport-header {
+        padding: 25px;
+    }
+
+    .passport-header h1 {
+        font-size: 25px;
+    }
+
+    .passport-profile {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .passport-history-item {
+        flex-direction: column;
+    }
+
+}
+
+
+/* ==============================
+   ATHLORA SMALL CERTIFICATE
+============================== */
+
+#certificatePaper {
+    background: #fffdf5;
+    border: 5px double #c7a96b;
+    outline: 2px solid #245b45;
+    outline-offset: -12px;
+    padding: 20px;
+    margin: 20px auto;
+    text-align: center;
+    color: #173d30;
+    width: 100%;
+    max-width: 650px;
+    min-height: 300px;
+    box-sizing: border-box;
+}
+
+#certificatePaper h2:first-child {
+    font-size: 27px;
+    letter-spacing: 4px;
+    color: #245b45;
+    margin: 8px;
+}
+
+.certificate-subtitle {
+    letter-spacing: 3px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+#certificatePaper h1 {
+    font-size: 27px;
+    color: #c7a96b;
+    margin: 18px 0 5px;
+    letter-spacing: 4px;
+}
+
+#certificatePaper h3 {
+    color: #245b45;
+    margin: 9px 0;
+    font-size: 15px;
+}
+
+#certificateName {
+    font-size: 22px;
+    color: #173d30;
+    border-bottom: 2px solid #c7a96b;
+    display: inline-block;
+    padding: 5px 20px;
+}
+
+#certificatePaper p {
+    color: #66776b;
+    margin: 10px 0;
+    font-size: 13px;
+}
+
+.certificate-signature {
+    margin-top: 22px;
+    font-size: 12px;
+}
+
+.certificate-signature span {
+    color: #173d30;
+}
+
+@media print {
+
+    body * {
+        visibility: hidden;
+    }
+
+    #certificatePaper,
+    #certificatePaper * {
+        visibility: visible;
+    }
+
+    #certificatePaper {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        max-width: none;
+        min-height: 0;
+        margin: 0;
+        box-shadow: none;
+    }
+    #certificatePaper {
+    position: relative;
+}
+#certificatePaper .certificate-trophy {
+    position: absolute !important;
+    right: 20px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    font-size: 130px !important;
+    line-height: 1 !important;
+    z-index: 5;
+}
+}
+
+
+
+
+</style>
+</head>
+<body>
+
+
+<!-- NAVIGATION BAR -->
+
+<nav class="navbar">
+
+    <a href="#" class="logo" onclick="showPage('home')">
+        ATHLORA
+    </a>
+
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+    <div class="nav-links" id="navLinks">
+
+        <!-- HOME -->
+        <a href="#" onclick="showPage('home')">Home</a>
+
+        <!-- LOGIN -->
+        <a href="#" onclick="showPage('login')">Login</a>
+
+        <!-- STUDENTS -->
+        <a href="#" id="studentsNav" class="hidden"
+           onclick="showPage('students')">Students</a>
+
+        <!-- JOIN US -->
+        <a href="#" onclick="showPage('join')">Join Us</a>
+
+        <!-- DASHBOARD -->
+        <a href="#" id="dashboardNav" class="hidden"
+           onclick="showPage('dashboard')">Dashboard</a>
+
+        <!-- FEE CALCULATOR DROPDOWN -->
+        <div class="dropdown">
+
+            <button class="dropbtn">Fee Calculator ▾</button>
+
+            <div class="dropdown-content">
+
+                <a href="#" onclick="showPage('calculator')">
+                    Fee Calculator
+                </a>
+
+                <a href="#" id="passportNav" class="hidden"
+                   onclick="showPage('passport')">
+                    Athlete Passport
+                </a>
+
+                <a href="#" id="certificateNav" class="hidden"
+                   onclick="showPage('certificate')">
+                    Certificates
+                </a>
+
+                <a href="#" id="homeworkNav" class="hidden"
+                   onclick="showPage('homework')">
+                    Homework
+                </a>
+
+                <a href="#" id="attendanceNav" class="hidden"
+                   onclick="showPage('attendance')">
+                    Attendance
+                </a>
+
+                <a href="#" onclick="showPage('packages')">
+                    Packages
+                </a>
+
+                <a href="#" id="reportsNav" class="hidden"
+                   onclick="showPage('reports')">
+                    Reports
+                </a>
+
+            </div>
+        </div>
+
+        <!-- LOGOUT -->
+        <button id="logoutNav" class="btn hidden"
+                onclick="logout()">Logout</button>
+
+    </div>
+</nav>
+
+
+
+<!-- HOME PAGE -->
+
+<section class="page active" id="home">
+
+    <div class="hero">
+
+        <div class="hero-content">
+
+            <span class="hero-tag">
+                DISCIPLINE • PASSION • EXCELLENCE
+            </span>
+
+            <h1>
+                BUILD YOUR<br>
+                <span style="color:#d9c18e;">CHAMPION</span><br>
+                MINDSET.
+            </h1>
+
+            <p>
+                Welcome to ATHLORA, where passion meets performance.
+                Train with experienced coaches, improve your skills
+                and become the best version of yourself.
+            </p>
+
+            <button class="btn"
+                    onclick="showPage('join')">
+                Join ATHLORA →
+            </button>
+
+            <button class="btn btn-light"
+                    onclick="showPage('sports')">
+                Explore Sports
+            </button>
+
+        </div>
+    </div>
+
+
+    <!-- STATISTICS -->
+
+    <div class="stats">
+
+        <div>
+            <h2>5</h2>
+            <p>Sports Programs</p>
+        </div>
+
+        <div>
+            <h2>3</h2>
+            <p>Training Packages</p>
+        </div>
+
+        <div>
+            <h2>100%</h2>
+            <p>Passion for Sports</p>
+        </div>
+
+        <div>
+            <h2>1</h2>
+            <p>Goal: Excellence</p>
+        </div>
+
+    </div>
+
+
+    <!-- ABOUT -->
+
+    <div class="section">
+
+        <div class="heading">
+            <span>ABOUT ATHLORA</span>
+            <h2>More Than Just A Sports Academy</h2>
+            <p>
+                We build confidence, discipline, teamwork and champions.
+            </p>
+        </div>
+
+        <div class="grid">
+
+            <div class="feature-card">
+                <h3>01. Expert Coaching</h3>
+                <p>
+                    Learn from structured training sessions
+                    designed to improve your sporting abilities.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <h3>02. Personal Growth</h3>
+                <p>
+                    Develop confidence, discipline and
+                    a winning attitude through sports.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <h3>03. Performance Tracking</h3>
+                <p>
+                    Track your training progress and
+                    work towards your personal goals.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- SPORTS PREVIEW -->
+
+    <div class="section" style="background:white;">
+
+        <div class="heading">
+            <span>OUR PROGRAMS</span>
+            <h2>Discover Your Sport</h2>
+            <p>
+                Choose your passion and start your journey.
+            </p>
+        </div>
+
+        <div class="grid">
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=700"
+                     alt="Cricket">
+                <div class="card-body">
+                    <h3>Cricket</h3>
+                    <p>Improve batting, bowling and fielding skills.</p>
+                    <button class="btn"
+                            onclick="openSport('Cricket')">
+                        Explore →
+                    </button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=700"
+                     alt="Football">
+                <div class="card-body">
+                    <h3>Football</h3>
+                    <p>Develop teamwork, passing and shooting skills.</p>
+                    <button class="btn"
+                            onclick="openSport('Football')">
+                        Explore →
+                    </button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1515703407324-5f753afd8be8?w=700"
+                     alt="Hockey">
+                <div class="card-body">
+                    <h3>Hockey</h3>
+                    <p>Master stick handling, control and teamwork.</p>
+                    <button class="btn"
+                            onclick="openSport('Hockey')">
+                        Explore →
+                    </button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?w=700"
+                     alt="Badminton">
+                <div class="card-body">
+                    <h3>Badminton</h3>
+                    <p>Build speed, footwork and precision.</p>
+                    <button class="btn"
+                            onclick="openSport('Badminton')">
+                        Explore →
+                    </button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?w=700"
+                     alt="Volleyball">
+                <div class="card-body">
+                    <h3>Volleyball</h3>
+                    <p>Learn serving, setting and blocking.</p>
+                    <button class="btn"
+                            onclick="openSport('Volleyball')">
+                        Explore →
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SPORTS PAGE -->
+
+<section class="page" id="sports">
+
+    <div class="section">
+
+        <div class="heading">
+            <span>FIND YOUR PASSION</span>
+            <h2>Our Sports Programs</h2>
+            <p>Explore all five training programs at ATHLORA.</p>
+        </div>
+
+        <div class="grid" id="sportsGrid">
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SPORT DETAILS PAGE -->
+
+<section class="page" id="sportDetail">
+
+    <div class="section">
+
+        <div class="sport-detail" id="sportDetailContent">
+
+        </div>
+
+    </div>
+
+</section>
+<!-- PACKAGES PAGE -->
+
+<section class="page" id="packages">
+
+    <div class="section">
+
+        <div class="heading">
+            <span>MEMBERSHIP PLANS</span>
+            <h2>Choose Your Training Package</h2>
+            <p>Different facilities and training experiences for every athlete.</p>
+        </div>
+
+        <div class="grid">
+
+            <!-- BASIC -->
+
+            <div class="card">
+                <div class="card-body">
+
+                    <span class="package-label">BASIC PLAN</span>
+
+                    <h3>Basic Training</h3>
+
+                    <div class="package-price">
+                        Rs. 2,000
+                        <small style="font-size:13px;">/ month</small>
+                    </div>
+
+                    <ul class="facilities">
+                        <li>Group training sessions</li>
+                        <li>Basic sports equipment</li>
+                        <li>Weekly practice sessions</li>
+                        <li>General fitness activities</li>
+                    </ul>
+
+                    <p><strong>Timing:</strong> 4:00 PM – 5:00 PM</p>
+
+                    <button class="btn"
+                            onclick="selectPackage('Basic')">
+                        Choose Basic
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- STANDARD -->
+
+            <div class="card">
+                <div class="card-body">
+
+                    <span class="package-label">STANDARD PLAN</span>
+
+                    <h3>Standard Training</h3>
+
+                    <div class="package-price">
+                        Rs. 3,500
+                        <small style="font-size:13px;">/ month</small>
+                    </div>
+
+                    <ul class="facilities">
+                        <li>Group coaching sessions</li>
+                        <li>Sports equipment included</li>
+                        <li>Fitness and strength sessions</li>
+                        <li>Progress tracking</li>
+                        <li>Extra weekly practice</li>
+                    </ul>
+
+                    <p><strong>Timing:</strong> 5:00 PM – 6:30 PM</p>
+
+                    <button class="btn"
+                            onclick="selectPackage('Standard')">
+                        Choose Standard
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- PREMIUM -->
+
+            <div class="card">
+                <div class="card-body">
+
+                    <span class="package-label">PREMIUM PLAN</span>
+
+                    <h3>Premium Training</h3>
+
+                    <div class="package-price">
+                        Rs. 5,000
+                        <small style="font-size:13px;">/ month</small>
+                    </div>
+
+                    <ul class="facilities">
+                        <li>Personal coaching sessions</li>
+                        <li>Premium sports equipment</li>
+                        <li>Fitness and strength training</li>
+                        <li>Performance reports</li>
+                        <li>Priority training sessions</li>
+                    </ul>
+
+                    <p><strong>Timing:</strong> 6:30 PM – 8:00 PM</p>
+
+                    <button class="btn"
+                            onclick="selectPackage('Premium')">
+                        Choose Premium
+                    </button>
+
+                </div>
+            </div>
+
+        </div>
+
+        <div class="notice info" style="margin-top:25px;">
+            <strong>Multi-sport offer:</strong>
+            Select two or more sports in the Fee Calculator
+            to receive a 10% discount on your package.
+        </div>
+
+        <div style="text-align:center;margin-top:25px;">
+            <button class="btn" onclick="showPage('calculator')">
+                Calculate Your Fees →
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FEE CALCULATOR PAGE -->
+
+<section class="page" id="calculator">
+
+    <div class="calculator-area">
+
+        <div class="heading">
+            <span>SMART MEMBERSHIP PLANNER</span>
+            <h2>ATHLORA Fee Calculator</h2>
+            <p>Choose your sports, package and duration to calculate your fees.</p>
+        </div>
+
+        <div class="calculator-layout">
+
+            <div class="calc-main">
+
+                <div class="calc-title">
+                    <h2>Build Your Membership</h2>
+                    <p>Select the options that match your training goals.</p>
+                </div>
+
+                <label class="calc-label">01. Choose Your Sports</label>
+
+                <div class="sport-options">
+
+                    <label class="sport-option">
+                        <input type="checkbox" value="Cricket"
+                               onchange="updateCalculator()">
+                        <div>
+                            <strong>Cricket</strong>
+                            <small>Batting • Bowling • Fielding</small>
+                        </div>
+                    </label>
+
+                    <label class="sport-option">
+                        <input type="checkbox" value="Football"
+                               onchange="updateCalculator()">
+                        <div>
+                            <strong>Football</strong>
+                            <small>Passing • Shooting • Dribbling</small>
+                        </div>
+                    </label>
+
+                    <label class="sport-option">
+                        <input type="checkbox" value="Hockey"
+                               onchange="updateCalculator()">
+                        <div>
+                            <strong>Hockey</strong>
+                            <small>Control • Passing • Shooting</small>
+                        </div>
+                    </label>
+
+                    <label class="sport-option">
+                        <input type="checkbox" value="Badminton"
+                               onchange="updateCalculator()">
+                        <div>
+                            <strong>Badminton</strong>
+                            <small>Footwork • Serving • Smashes</small>
+                        </div>
+                    </label>
+
+                    <label class="sport-option">
+                        <input type="checkbox" value="Volleyball"
+                               onchange="updateCalculator()">
+                        <div>
+                            <strong>Volleyball</strong>
+                            <small>Serving • Blocking • Setting</small>
+                        </div>
+                    </label>
+
+                </div>
+
+
+                <label class="calc-label">02. Select Your Package</label>
+
+                <div class="package-options">
+
+                    <button class="package-choice active"
+                            id="basicPackage"
+                            onclick="choosePackage('Basic')">
+                        <strong>Basic</strong>
+                        <span>Rs. 2,000 / month</span>
+                    </button>
+
+                    <button class="package-choice"
+                            id="standardPackage"
+                            onclick="choosePackage('Standard')">
+                        <strong>Standard</strong>
+                        <span>Rs. 3,500 / month</span>
+                    </button>
+
+                    <button class="package-choice"
+                            id="premiumPackage"
+                            onclick="choosePackage('Premium')">
+                        <strong>Premium</strong>
+                        <span>Rs. 5,000 / month</span>
+                    </button>
+
+                </div>
+
+
+                <label class="calc-label">03. Choose Duration</label>
+
+                <div class="duration-options">
+
+                    <button class="duration-btn active"
+                            id="duration1"
+                            onclick="chooseDuration(1)">
+                        1 Month
+                    </button>
+
+                    <button class="duration-btn"
+                            id="duration3"
+                            onclick="chooseDuration(3)">
+                        3 Months
+                    </button>
+
+                    <button class="duration-btn"
+                            id="duration6"
+                            onclick="chooseDuration(6)">
+                        6 Months
+                    </button>
+
+                    <button class="duration-btn"
+                            id="duration12"
+                            onclick="chooseDuration(12)">
+                        12 Months
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- CALCULATOR SUMMARY -->
+
+            <div class="calc-summary">
+
+                <div class="summary-top">
+                    <h3>Membership Summary</h3>
+                    <div class="summary-icon">✦</div>
+                </div>
+
+                <div class="summary-line">
+                    <span>Selected Sports</span>
+                    <strong id="selectedSports">None</strong>
+                </div>
+
+                <div class="summary-line">
+                    <span>Package</span>
+                    <strong id="selectedPackage">Basic</strong>
+                </div>
+
+                <div class="summary-line">
+                    <span>Duration</span>
+                    <strong id="selectedDuration">1 Month</strong>
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div class="summary-line">
+                    <span>Monthly Fee</span>
+                    <strong id="monthlyFee">Rs. 2,000</strong>
+                </div>
+
+                <div class="summary-line">
+                    <span>Subtotal</span>
+                    <strong id="subtotal">Rs. 0</strong>
+                </div>
+
+                <div class="summary-line">
+                    <span>Discount</span>
+                    <strong id="discount">Rs. 0</strong>
+                </div>
+
+                <div class="discount-box">
+                    ✨ Get 10% off when you select two or more sports!
+                </div>
+
+                <div class="total-box">
+                    <p>YOUR TOTAL MEMBERSHIP FEE</p>
+                    <h2 id="totalFee">Rs. 0</h2>
+                </div>
+
+                <button class="btn" onclick="joinFromCalculator()">
+                    Continue to Join →
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- JOIN PAGE -->
+
+<section class="page" id="join">
+
+    <div class="section">
+
+        <div class="heading">
+            <span>START YOUR JOURNEY</span>
+            <h2>Become an ATHLORA Athlete</h2>
+            <p>Create your account and begin your training journey.</p>
+        </div>
+
+        <div class="form-container">
+
+            <h2>Create Your Account</h2>
+            <p>Enter your details to register as a student.</p>
+
+            <form id="registerForm" onsubmit="registerUser(event)">
+
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="regName"
+                           placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="regEmail"
+                           placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="regPassword"
+                           placeholder="Create a password"
+                           minlength="8" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Gender</label>
+                    <select id="regGender" required>
+                        <option value="">Select gender</option>
+                        <option value="Boys">Boy</option>
+                        <option value="Girls">Girl</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Choose Sport</label>
+                    <select id="regSport" required>
+                        <option value="">Select sport</option>
+                        <option>Cricket</option>
+                        <option>Football</option>
+                        <option>Hockey</option>
+                        <option>Badminton</option>
+                        <option>Volleyball</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Choose Package</label>
+                    <select id="regPackage" required>
+                        <option value="">Select package</option>
+                        <option>Basic</option>
+                        <option>Standard</option>
+                        <option>Premium</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn">
+                    Create Student Account
+                </button>
+
+            </form>
+
+            <div class="notice info">
+                Already registered?
+                <a href="#" onclick="showPage('login')">
+                    Login here
+                </a>
+            </div>
+
+            <div class="social-login">
+
+                <button class="social-btn"
+                        onclick="socialLogin('Google')">
+                    Continue with Google
+                </button>
+
+                <button class="social-btn"
+                        onclick="socialLogin('LinkedIn')">
+                    Continue with LinkedIn
+                </button>
+
+                <button class="social-btn"
+                        onclick="socialLogin('Facebook')">
+                    Continue with Facebook
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- LOGIN PAGE -->
+
+<section class="page" id="login">
+
+    <div class="section">
+
+        <div class="heading">
+            <span>WELCOME BACK</span>
+            <h2>Login to ATHLORA</h2>
+            <p>Access your account and training dashboard.</p>
+        </div>
+
+        <div class="form-container">
+
+            <h2>Account Login</h2>
+            <p>Enter your registered email and password.</p>
+
+            <form id="loginForm" onsubmit="loginUser(event)">
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="loginEmail"
+                           placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword"
+                           placeholder="Enter your password" required>
+                </div>
+
+                <button type="submit" class="btn">
+                    Login
+                </button>
+
+            </form>
+
+            <p style="text-align:center;margin-top:20px;">
+                New to ATHLORA?
+                <a href="#" onclick="showPage('join')"
+                   style="color:var(--green);font-weight:bold;">
+                    Create an account
+                </a>
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- DASHBOARD PAGE -->
+
+<section class="page" id="dashboard">
+
+    <div class="dashboard-header">
+        <h1>Welcome to ATHLORA!</h1>
+        <p id="welcomeMessage">Your training journey starts here.</p>
+    </div>
+
+    <div class="dashboard-content">
+
+        <div class="grid">
+
+            <div class="dashboard-card">
+                <h3>My Account</h3>
+                <p id="accountInfo">Student account information</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>My Sports</h3>
+                <p id="studentSport">Your selected sport</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>My Package</h3>
+                <p id="studentPackage">Your membership package</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>My Training</h3>
+                <p>Keep practising and improving your skills!</p>
+            </div>
+
+        </div>
+
+        <div class="section" style="padding-left:0;padding-right:0;">
+
+            <div class="heading">
+                <span>YOUR TRAINING JOURNEY</span>
+                <h2>Personal Dashboard</h2>
+                <p>Your account information and training activities.</p>
+            </div>
+
+            <div class="grid">
+
+                <div class="feature-card">
+                    <h3>Training Schedule</h3>
+                    <p>Follow your package timings and attend your sessions regularly.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>Sports Homework</h3>
+                    <p>Complete your daily exercises and coach-assigned activities.</p>
+                    <button class="btn" onclick="showPage('homework')">
+                        View Homework
+                    </button>
+                </div>
+
+                <div class="feature-card">
+                    <h3>Stay Consistent</h3>
+                    <p>Practice regularly, maintain discipline and work towards your goals.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div id="adminDashboard" class="hidden">
+
+            <div class="heading">
+                <span>ADMIN CONTROL CENTER</span>
+                <h2>Academy Overview</h2>
+            </div>
+
+            <div class="grid">
+
+                <div class="stat-card">
+                    <h2 id="dashboardStats">0</h2>
+                    <p>Registered Students</p>
+                </div>
+
+                <div class="stat-card">
+                    <h2 id="presentStats">0</h2>
+                    <p>Present Today</p>
+                </div>
+
+                <div class="stat-card">
+                    <h2 id="absentStats">0</h2>
+                    <p>Absent Today</p>
+                </div>
+
+            </div>
+
+            <div class="grid" style="margin-top:25px;">
+
+                <div class="feature-card">
+                    <h3>Attendance Management</h3>
+                    <p>Record daily attendance for boys and girls.</p>
+                    <button class="btn" onclick="showPage('attendance')">
+                        Open Attendance
+                    </button>
+                </div>
+
+                <div class="feature-card">
+                    <h3>Performance Reports</h3>
+                    <p>Review student performance and progress.</p>
+                    <button class="btn" onclick="showPage('reports')">
+                        View Reports
+                    </button>
+                </div>
+
+                <div class="feature-card">
+                    <h3>Student Management</h3>
+                    <p>View registered students and manage training records.</p>
+                    <button class="btn" onclick="showPage('students')">
+                        Manage Students
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ATTENDANCE PAGE -->
+
+<section class="page" id="attendance">
+
+    <div class="attendance-page">
+
+        <div class="attendance-heading">
+
+            <span style="color:#d9c18e;letter-spacing:2px;">
+                ADMINISTRATION
+            </span>
+
+            <h1>Attendance Management</h1>
+
+            <p>
+                Record and manage daily student attendance.
+            </p>
+
+        </div>
+
+        <div class="toolbar">
+
+            <div>
+                <label for="attendanceDate">Select Date</label>
+                <input type="date" id="attendanceDate">
+            </div>
+
+            <div>
+                <label for="attendanceSport">Select Sport</label>
+                <select id="attendanceSport">
+                    <option value="All">All Sports</option>
+                    <option>Cricket</option>
+                    <option>Football</option>
+                    <option>Hockey</option>
+                    <option>Badminton</option>
+                    <option>Volleyball</option>
+                </select>
+            </div>
+
+            <button class="btn" onclick="loadAttendance()">
+                Load Students
+            </button>
+
+        </div>
+
+
+        <!-- BOYS ATTENDANCE -->
+
+        <div class="attendance-section">
+
+            <h3>BOYS SECTION</h3>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Sport</th>
+                            <th>Attendance</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="boysAttendance">
+
+                        <tr>
+                            <td colspan="3">No students loaded yet.</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- GIRLS ATTENDANCE -->
+
+        <div class="attendance-section">
+
+            <h3>GIRLS SECTION</h3>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Sport</th>
+                            <th>Attendance</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="girlsAttendance">
+
+                        <tr>
+                            <td colspan="3">No students loaded yet.</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <div style="text-align:right;">
+
+            <button class="btn" onclick="saveAttendance()">
+                Save Attendance
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- STUDENT HOMEWORK PAGE -->
+
+<section class="page" id="homework">
+
+    <div class="page-shell">
+
+        <div class="page-title">
+            <span class="package-label">STUDENT TRAINING</span>
+            <h1>My Sports Homework</h1>
+            <p>Complete your exercises and improve your sporting skills.</p>
+        </div>
+
+        <div class="grid" id="homeworkList">
+
+            <div class="homework-card">
+                <h3>Warm-up Exercises</h3>
+                <p>Complete a 10-minute warm-up before training.</p>
+                <p><strong>Duration:</strong> 10 minutes</p>
+
+                <label>
+                    <input type="checkbox">
+                    Mark as completed
+                </label>
+            </div>
+
+            <div class="homework-card">
+                <h3>Running Practice</h3>
+                <p>Complete four rounds of running at a steady pace.</p>
+                <p><strong>Duration:</strong> 15 minutes</p>
+
+                <label>
+                    <input type="checkbox">
+                    Mark as completed
+                </label>
+            </div>
+
+            <div class="homework-card">
+                <h3>Stretching</h3>
+                <p>Perform basic stretching exercises.</p>
+                <p><strong>Duration:</strong> 10 minutes</p>
+
+                <label>
+                    <input type="checkbox">
+                    Mark as completed
+                </label>
+            </div>
+
+            <div class="homework-card">
+                <h3>Sports Skills Practice</h3>
+                <p>Practise your selected sport's basic techniques.</p>
+                <p><strong>Duration:</strong> 20 minutes</p>
+
+                <label>
+                    <input type="checkbox">
+                    Mark as completed
+                </label>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- STUDENT MANAGEMENT PAGE -->
+
+<section class="page" id="students">
+
+    <div class="page-shell">
+
+        <div class="page-title">
+            <span class="package-label">ADMIN PANEL</span>
+            <h1>Student Management</h1>
+            <p>View students and manage their progress records.</p>
+        </div>
+
+        <div class="toolbar">
+
+            <input type="text"
+                   id="studentSearch"
+                   placeholder="Search student..."
+                   oninput="renderStudents()">
+
+            <select id="studentFilter" onchange="renderStudents()">
+                <option value="All">All Sports</option>
+                <option>Cricket</option>
+                <option>Football</option>
+                <option>Hockey</option>
+                <option>Badminton</option>
+                <option>Volleyball</option>
+            </select>
+
+        </div>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Email</th>
+                        <th>Sport</th>
+                        <th>Package</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="studentTable">
+
+                    <tr>
+                        <td colspan="5">Loading students...</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div id="studentReport" class="hidden"></div>
+
+        
+        <div id="managementPanel">
+            <div class="sports-management">
+    <h2>Sports Departments</h2>
+    <p>Select a sport to manage its students, attendance, reports and homework.</p>
+
+    <div class="sports-department-grid">
+
+        <button class="department-card" onclick="openSportDashboard('Cricket')">
+            <span>🏏</span>
+            <h3>Cricket</h3>
+            <p>Manage Cricket Department</p>
+        </button>
+        <button class="department-card" onclick="openSportDashboard('Football')">
+            <span>⚽</span>
+            <h3>Football</h3>
+            <p>Manage Football Department</p>
+        </button>
+
+        <button class="department-card" onclick="openSportDashboard('Hockey')">
+            <span>🏑</span>
+            <h3>Hockey</h3>
+            <p>Manage Hockey Department</p>
+        </button>
+
+        <button class="department-card" onclick="openSportDashboard('Badminton')">
+            <span>🏸</span>
+            <h3>Badminton</h3>
+            <p>Manage Badminton Department</p>
+        </button>
+
+        <button class="department-card" onclick="openSportDashboard('Volleyball')">
+            <span>🏐</span>
+            <h3>Volleyball</h3>
+            <p>Manage Volleyball Department</p>
+        </button>
+
+    </div>
+
+    <div id="sportDashboard" class="hidden">
+        <button onclick="closeSportDashboard()">← All Sports</button>
+        <h2 id="departmentTitle"></h2>
+
+        <div class="department-menu">
+            <button onclick="showSportSection('students')">Students</button>
+            <button onclick="showSportSection('attendance')">Attendance</button>
+            <button onclick="showSportSection('reports')">Reports</button>
+            <button onclick="showSportSection('homework')">Homework</button>
+        </div>
+
+        <div id="sportSectionContent"></div>
+    </div>
+</div>
+
+    <div class="form-card" style="margin:25px 0;">
+
+        <h2>Add New Student</h2>
+        <p>Create a student account from the Admin Panel.</p>
+
+        <form id="adminAddStudentForm"
+              onsubmit="adminAddStudent(event)">
+
+            <input type="text"
+                   id="adminStudentName"
+                   placeholder="Student Full Name"
+                   required>
+
+            <input type="email"
+                   id="adminStudentEmail"
+                   placeholder="Student Email"
+                   required>
+
+            <input type="password"
+                   id="adminStudentPassword"
+                   placeholder="Create Password"
+                   required>
+
+            <select id="adminStudentGender" required>
+                <option value="">Select Gender</option>
+                <option value="Boys">Boys</option>
+                <option value="Girls">Girls</option>
+            </select>
+
+            <select id="adminStudentSport" required>
+                <option value="">Select Sport</option>
+                <option value="Cricket">Cricket</option>
+                <option value="Football">Football</option>
+                <option value="Hockey">Hockey</option>
+                <option value="Badminton">Badminton</option>
+                <option value="Volleyball">Volleyball</option>
+            </select>
+
+            <select id="adminStudentPackage" required>
+                <option value="">Select Package</option>
+                <option value="Basic">Basic</option>
+                <option value="Standard">Standard</option>
+                <option value="Premium">Premium</option>
+            </select>
+
+            <button type="submit" class="btn">
+                + Add Student
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+    </div>
+
+</section>
+<!-- ADMIN REPORTS PAGE -->
+
+<section class="page" id="reports">
+
+    <div class="page-shell">
+
+        <div class="page-title">
+            <span class="package-label">ADMIN ANALYTICS</span>
+            <h1>Performance & Attendance Reports</h1>
+            <p>Monitor student progress and academy performance.</p>
+        </div>
+
+        <div class="toolbar">
+
+            <div>
+                <label for="reportPeriod">Report Period</label>
+                <select id="reportPeriod" onchange="renderReports()">
+                    <option value="daily">Daily Report</option>
+                    <option value="weekly" selected>Weekly Report</option>
+                    <option value="monthly">Monthly Report</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="reportSport">Sport</label>
+                <select id="reportSport" onchange="renderReports()">
+                    <option value="All">All Sports</option>
+                    <option>Cricket</option>
+                    <option>Football</option>
+                    <option>Hockey</option>
+                    <option>Badminton</option>
+                    <option>Volleyball</option>
+                </select>
+            </div>
+
+            <button class="btn" onclick="downloadReport()">
+                Download Report
+            </button>
+
+        </div>
+
+
+        <!-- REPORT STATISTICS -->
+
+        <div class="grid">
+
+            <div class="stat-card">
+                <h2 id="reportStudents">0</h2>
+                <p>Total Students</p>
+            </div>
+
+            <div class="stat-card">
+                <h2 id="reportPresent">0%</h2>
+                <p>Attendance Rate</p>
+            </div>
+
+            <div class="stat-card">
+                <h2 id="reportPerformance">0%</h2>
+                <p>Average Performance</p>
+            </div>
+
+            <div class="stat-card">
+                <h2 id="reportAbsent">0</h2>
+                <p>Absent Records</p>
+            </div>
+
+                    <div class="legend">
+
+                        <div class="legend-item">
+                            <span class="legend-dot"></span>
+                            Present
+                        </div>
+
+                        <div class="legend-item">
+                            <span class="legend-dot"
+                                  style="background:#dce9df;"></span>
+                            Absent
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="report-card">
+
+                <h3>Performance Overview</h3>
+
+                <div class="donut-wrap">
+
+                    <div class="donut"
+                         id="performanceDonut"
+                         style="background:conic-gradient(#c7a96b 0 80%,#eee8d8 80% 100%);">
+
+                        <span id="performancePercent">0%</span>
+
+                    </div>
+
+                    <div class="legend">
+
+                        <div class="legend-item">
+                            <span class="legend-dot"
+                                  style="background:#c7a96b;"></span>
+                            Performance
+                        </div>
+
+                        <div class="legend-item">
+                            <span class="legend-dot"
+                                  style="background:#eee8d8;"></span>
+                            Remaining
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+        <!-- CIRCULAR CHARTS -->
+
+        <div class="grid" style="margin-top:25px;">
+
+            <div class="report-card">
+
+                <h3>Attendance Overview</h3>
+
+                <div class="donut-wrap">
+
+                    <div class="donut" id="attendanceDonut">
+                        <span id="attendancePercent">0%</span>
+                    </div>
+
+
+        <!-- PERFORMANCE GRAPH -->
+
+        <div class="report-card" style="margin-top:25px;">
+
+            <h3>Student Performance Graph</h3>
+
+            <p style="color:var(--muted);font-size:13px;">
+                Performance scores recorded by the academy.
+            </p>
+
+            <div class="bar-chart" id="performanceChart">
+
+                <div class="empty-state">
+                    Performance data will appear here.
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- STUDENT PERFORMANCE ENTRY -->
+
+        <div class="report-card" style="margin-top:25px;">
+
+            <h3>Enter Student Performance</h3>
+
+            <p style="color:var(--muted);font-size:13px;margin-bottom:20px;">
+                Admin can record student scores and coach feedback.
+            </p>
+
+            <form id="performanceForm"
+                  onsubmit="savePerformance(event)">
+
+                <div class="form-group">
+                    <label>Select Student</label>
+                    <select id="performanceStudent" required>
+                        <option value="">Select a student</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Performance Score (0–100)</label>
+                    <input type="number"
+                           id="performanceScore"
+                           min="0"
+                           max="100"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Strengths</label>
+                    <input type="text"
+                           id="performanceStrengths"
+                           placeholder="Example: Good teamwork">
+                </div>
+
+                <div class="form-group">
+                    <label>Areas to Improve</label>
+                    <input type="text"
+                           id="performanceImprove"
+                           placeholder="Example: Improve stamina">
+                </div>
+
+                <div class="form-group">
+                    <label>Coach Feedback</label>
+                    <input type="text"
+                           id="coachFeedback"
+                           placeholder="Write feedback for the student">
+                </div>
+
+                <button type="submit" class="btn">
+                    Save Performance
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- PARENT REPORT -->
+
+        <div class="report-card" style="margin-top:25px;">
+
+            <h3>Generate Parent Progress Report</h3>
+
+            <p style="color:var(--muted);font-size:13px;margin-bottom:20px;">
+                Prepare a progress report with attendance, performance,
+                strengths and coach comments.
+            </p>
+
+            <div class="form-group">
+                <label>Select Student</label>
+                <select id="parentReportStudent">
+                    <option value="">Choose a student</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Parent Email Address</label>
+                <input type="email"
+                       id="parentEmail"
+                       placeholder="Enter parent's email">
+            </div>
+
+            <button class="btn"
+                    onclick="generateParentReport()">
+                Generate Report
+            </button>
+
+            <div id="parentReportPreview" style="margin-top:25px;"></div>
+
+            <div class="grid" style="margin-top:20px;">
+
+                <button class="btn"
+                        onclick="downloadParentPDF()">
+                    Download PDF
+                </button>
+
+                <button class="btn btn-light"
+                        onclick="emailParentReport()">
+                    Prepare Parent Email
+                </button>
+
+            </div>
+
+            <div class="notice info">
+                Email delivery needs a configured secure email service.
+                The email button can prepare a draft; it does not send
+                a report automatically.
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ATHLETE PROGRESS PASSPORT -->
+
+<section id="passport" class="page">
+
+    <div class="passport-header">
+        <span>ATHLORA ATHLETE DEVELOPMENT</span>
+        <h1>Athlete Progress Passport</h1>
+        <p>Track your journey. Celebrate your progress.</p>
+    </div>
+
+    <div class="passport-search">
+        <h2>Find Athlete</h2>
+
+        <select id="passportStudent">
+            <option value="">Select a student</option>
+        </select>
+
+        <button onclick="loadPassport()">
+            View Passport
+        </button>
+    </div>
+
+    <div id="passportContent" style="display:none;">
+
+        <div class="passport-profile">
+            <div class="passport-avatar" id="passportAvatar">
+                A
+            </div>
+
+            <div>
+                <h2 id="passportName">Student Name</h2>
+                <p id="passportSport">Sport</p>
+                <p id="passportPackage">Package</p>
+            </div>
+        </div>
+
+        <div class="passport-stats">
+
+            <div class="passport-card">
+                <h3>Performance</h3>
+                <strong id="passportPerformance">0%</strong>
+            </div>
+
+            <div class="passport-card">
+                <h3>Attendance</h3>
+                <strong id="passportAttendance">0%</strong>
+            </div>
+
+            <div class="passport-card">
+                <h3>Assessments</h3>
+                <strong id="passportAssessments">0</strong>
+            </div>
+
+        </div>
+
+        <div class="passport-details">
+
+            <div class="passport-card">
+                <h3>Strengths</h3>
+                <p id="passportStrengths">No records yet.</p>
+            </div>
+
+            <div class="passport-card">
+                <h3>Areas to Improve</h3>
+                <p id="passportImprove">No records yet.</p>
+            </div>
+
+        </div>
+
+        <div class="passport-card">
+            <h3>Performance History</h3>
+            <div id="passportHistory">
+                No performance records yet.
+            </div>
+        </div>
+
+        <div class="passport-card">
+            <h3>Achievements</h3>
+            <div id="passportBadges">
+                Keep training to earn achievements!
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- END ATHLETE PROGRESS PASSPORT -->
+
+<!-- ATHLORA CERTIFICATE GENERATOR -->
+
+<section id="certificate" class="page">
+
+    <div class="passport-header">
+        <span>ATHLORA SPORTS ACADEMY</span>
+        <h1>Certificate Generator</h1>
+        <p>Celebrate dedication, discipline and achievement.</p>
+    </div>
+
+    <div class="passport-search">
+
+        <h2>Create Student Certificate</h2>
+
+        <label>Select Student</label>
+        <select id="certificateStudent">
+            <option value="">Select a student</option>
+        </select>
+
+        <label>Achievement Title</label>
+        <input type="text" id="certificateTitle"
+               placeholder="Example: Best Cricket Player">
+
+        <label>Achievement Date</label>
+        <input type="date" id="certificateDate">
+
+        <button onclick="generateCertificate()">
+            Generate Certificate
+        </button>
+
+    </div>
+
+    <div id="certificateResult" style="display:none;">
+
+        <div id="certificatePaper">
+           <div class="certificate-trophy">🏆</div>
+
+            <h2>ATHLORA</h2>
+            <p class="certificate-subtitle">SPORTS ACADEMY</p>
+
+            <h1>CERTIFICATE</h1>
+            <h3>OF ACHIEVEMENT</h3>
+
+            <p>This certificate is proudly presented to</p>
+
+            <h2 id="certificateName">Student Name</h2>
+
+            <p>For outstanding achievement in</p>
+
+            <h3 id="certificateSport">Sport</h3>
+
+            <h3 id="certificateAchievement">Achievement</h3>
+
+            <p id="certificateAwardDate"></p>
+
+            <div class="certificate-signature">
+                <span>__________________</span>
+                <p>Academy Director</p>
+            </div>
+
+        </div>
+
+        <button onclick="window.print()" class="btn">
+            Print / Save as PDF
+        </button>
+
+    </div>
+
+</section>
+
+<!-- END ATHLORA CERTIFICATE GENERATOR -->
+
+
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2 style="letter-spacing:3px;">ATHLORA</h2>
+
+    <p>
+        Discipline. Passion. Excellence.
+    </p>
+
+    <p>
+        © 2026 ATHLORA Sports Academy. All rights reserved.
+    </p>
+
+</footer>
+<!-- JAVASCRIPT -->
+
+<script>
+
+/* ==============================
+   GLOBAL VARIABLES
+============================== */
+
+let currentUser = null;
+
+let selectedPackage = "Basic";
+let selectedDuration = 1;
+
+const packagePrices = {
+    Basic: 2000,
+    Standard: 3500,
+    Premium: 5000
+};
+
+const sports = {
+    Cricket: {
+        image: "https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=1000",
+        description: "Develop your cricket skills through structured batting, bowling and fielding practice.",
+        skills: ["Batting", "Bowling", "Fielding", "Teamwork"],
+        timing: "4:00 PM – 8:00 PM"
+    },
+
+    Football: {
+        image: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=1000",
+        description: "Improve your football technique, speed, teamwork and match performance.",
+        skills: ["Dribbling", "Passing", "Shooting", "Teamwork"],
+        timing: "4:00 PM – 8:00 PM"
+    },
+
+    Hockey: {
+        image: "https://images.unsplash.com/photo-1515703407324-5f753afd8be8?w=1000",
+        description: "Learn hockey techniques, stick control, passing and shooting.",
+        skills: ["Stick Handling", "Passing", "Shooting", "Coordination"],
+        timing: "4:00 PM – 8:00 PM"
+    },
+
+    Badminton: {
+        image: "https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?w=1000",
+        description: "Build speed, agility, footwork and accuracy on the badminton court.",
+        skills: ["Footwork", "Serving", "Smashes", "Rallies"],
+        timing: "4:00 PM – 8:00 PM"
+    },
+
+    Volleyball: {
+        image: "https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?w=1000",
+        description: "Improve your volleyball skills through team practice and technical training.",
+        skills: ["Serving", "Blocking", "Setting", "Teamwork"],
+        timing: "4:00 PM – 8:00 PM"
+    }
+};
+
+
+/* ==============================
+   PAGE NAVIGATION
+============================== */
+
+function showPage(pageId) {
+
+    if (
+        ["attendance", "reports", "students"].includes(pageId) &&
+        (!currentUser || currentUser.role !== "admin")
+    ) {
+        alert("Access denied. This section is for administrators only.");
+        return;
+    }
+
+    if (pageId === "homework" && !currentUser) {
+        alert("Please login to access your homework.");
+        showPage("login");
+        return;
+    }
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    const selectedPage = document.getElementById(pageId);
+
+    if (selectedPage) {
+        selectedPage.classList.add("active");
+    }
+
+    document.getElementById("navLinks").classList.remove("open");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+    if (pageId === "sports") {
+        renderSports();
+    }
+
+    if (pageId === "dashboard") {
+        updateDashboard();
+    }
+
+    if (pageId === "attendance") {
+        loadAttendance();
+    }
+
+    if (pageId === "reports") {
+    renderReports();
+    loadPerformanceStudents();
+}
+if (pageId === "passport") {
+    loadPassportStudents();
+}
+if (pageId === "certificate") {
+    loadCertificateStudents();
+}
+    if (pageId === "students") {
+        renderStudents();
+    }
+
+    updateNavigation();
+}
+
+
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("open");
+}
+
+
+function updateNavigation() {
+
+    const loggedIn = !!currentUser;
+    const isAdmin = loggedIn && currentUser.role === "admin";
+
+    document.getElementById("dashboardNav").classList.toggle("hidden", !loggedIn);
+    document.getElementById("attendanceNav").classList.toggle("hidden", !isAdmin);
+    document.getElementById("reportsNav").classList.toggle("hidden", !isAdmin);
+    document.getElementById("studentsNav").classList.toggle("hidden", !isAdmin);
+    document.getElementById("passportNav").classList.toggle("hidden", !isAdmin);
+    document.getElementById("certificateNav").classList.toggle("hidden", !isAdmin);
+    document.getElementById("homeworkNav").classList.toggle("hidden", !loggedIn);
+    document.getElementById("logoutNav").classList.toggle("hidden", !loggedIn);
+}
+
+
+/* ==============================
+   SPORTS
+============================== */
+
+function renderSports() {
+
+    const grid = document.getElementById("sportsGrid");
+
+    grid.innerHTML = "";
+
+    Object.keys(sports).forEach(name => {
+
+        const sport = sports[name];
+
+        grid.innerHTML += `
+            <div class="card">
+
+                <img src="${sport.image}" alt="${name}">
+
+                <div class="card-body">
+
+                    <h3>${name}</h3>
+
+                    <p>${sport.description}</p>
+
+                    <button class="btn"
+                        onclick="openSport('${name}')">
+                        Explore →
+                    </button>
+
+                </div>
+
+            </div>
+        `;
+    });
+}
+
+
+function openSport(name) {
+
+    const sport = sports[name];
+
+    if (!sport) return;
+
+    document.getElementById("sportDetailContent").innerHTML = `
+
+        <img src="${sport.image}" alt="${name}">
+
+        <h1 style="color:var(--dark);margin-top:25px;">
+            ${name} Training Program
+        </h1>
+
+        <p style="margin:15px 0;color:var(--muted);">
+            ${sport.description}
+        </p>
+
+        <h3 style="color:var(--green);margin-top:20px;">
+            Skills You Will Develop
+        </h3>
+
+        <ul class="facilities">
+            ${sport.skills.map(skill => `<li>${skill}</li>`).join("")}
+        </ul>
+
+        <p><strong>Training timings:</strong> ${sport.timing}</p>
+
+        <button class="btn" onclick="showPage('packages')">
+            View Packages
+        </button>
+
+        <button class="btn btn-light" onclick="showPage('calculator')">
+            Calculate Fees
+        </button>
+
+    `;
+
+    showPage("sportDetail");
+}
+
+
+/* ==============================
+   PACKAGE SELECTION
+============================== */
+
+function selectPackage(packageName) {
+
+    choosePackage(packageName);
+
+    showPage("calculator");
+}
+
+
+/* ==============================
+   FEE CALCULATOR
+============================== */
+
+function choosePackage(packageName) {
+
+    selectedPackage = packageName;
+
+    document.querySelectorAll(".package-choice").forEach(button => {
+        button.classList.remove("active");
+    });
+
+    const packageButton = document.getElementById(
+        packageName.toLowerCase() + "Package"
+    );
+
+    if (packageButton) {
+        packageButton.classList.add("active");
+    }
+
+    updateCalculator();
+}
+
+
+function chooseDuration(months) {
+
+    selectedDuration = months;
+
+    document.querySelectorAll(".duration-btn").forEach(button => {
+        button.classList.remove("active");
+    });
+
+    const durationButton = document.getElementById(
+        "duration" + months
+    );
+
+    if (durationButton) {
+        durationButton.classList.add("active");
+    }
+
+    updateCalculator();
+}
+
+
+function updateCalculator() {
+
+    const selectedSports = Array.from(
+        document.querySelectorAll(
+            ".sport-option input:checked"
+        )
+    ).map(input => input.value);
+
+    document.querySelectorAll(".sport-option").forEach(label => {
+
+        const checkbox = label.querySelector("input");
+
+        label.classList.toggle(
+            "selected",
+            checkbox.checked
+        );
+
+    });
+
+    const price = packagePrices[selectedPackage];
+
+    const numberOfSports = selectedSports.length;
+
+    const subtotal = price * numberOfSports * selectedDuration;
+
+    const discount = numberOfSports >= 2
+        ? subtotal * 0.10
+        : 0;
+
+    const total = subtotal - discount;
+
+    document.getElementById("selectedSports").textContent =
+        numberOfSports ? selectedSports.join(", ") : "None";
+
+    document.getElementById("selectedPackage").textContent =
+        selectedPackage;
+
+    document.getElementById("selectedDuration").textContent =
+        selectedDuration + (selectedDuration === 1 ? " Month" : " Months");
+
+    document.getElementById("monthlyFee").textContent =
+        "Rs. " + price.toLocaleString("en-PK");
+
+    document.getElementById("subtotal").textContent =
+        "Rs. " + subtotal.toLocaleString("en-PK");
+
+    document.getElementById("discount").textContent =
+        "Rs. " + discount.toLocaleString("en-PK");
+
+    document.getElementById("totalFee").textContent =
+        "Rs. " + total.toLocaleString("en-PK");
+}
+
+
+function joinFromCalculator() {
+
+    const selectedSports = Array.from(
+        document.querySelectorAll(".sport-option input:checked")
+    ).map(input => input.value);
+
+    if (selectedSports.length === 0) {
+        alert("Please select at least one sport.");
+        return;
+    }
+
+    showPage("join");
+
+    document.getElementById("regSport").value =
+        selectedSports[0];
+
+    document.getElementById("regPackage").value =
+        selectedPackage;
+}
+
+
+/* ==============================
+   REGISTRATION AND LOGIN
+============================== */
+
+/*
+   IMPORTANT:
+   This front-end demonstration does not provide
+   secure account authentication.
+
+   Connect Firebase Authentication before using
+   real student, coach or administrator accounts.
+*/
+
+function registerUser(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("regName").value.trim();
+    const email = document.getElementById("regEmail").value.trim().toLowerCase();
+    const password = document.getElementById("regPassword").value;
+    const gender = document.getElementById("regGender").value;
+    const sport = document.getElementById("regSport").value;
+    const packageName = document.getElementById("regPackage").value;
+
+    if (!name || !email || !password || !gender || !sport || !packageName) {
+        alert("Please fill in all fields.");
+        return;
+    }
+
+    if (password.length < 6) {
+        alert("Password must contain at least 6 characters.");
+        return;
+    }
+
+    let students = getStudents();
+
+    const existingStudent = students.find(
+        student => student.email === email
+    );
+
+    if (existingStudent) {
+        alert("This email is already registered. Please login.");
+        return;
+    }
+
+    const newStudent = {
+        name: name,
+        email: email,
+        password: password,
+        gender: gender,
+        sport: sport,
+        package: packageName,
+        role: "student"
+    };
+
+    students.push(newStudent);
+
+    saveUsers(students);
+
+    alert("Registration successful! You can now login.");
+
+    document.getElementById("registerForm").reset();
+
+    showPage("login");
+
+}
+
+
+function loginUser(event) {
+
+    event.preventDefault();
+
+    const email = document.getElementById("loginEmail")
+        .value.trim().toLowerCase();
+
+    const password = document.getElementById("loginPassword")
+        .value;
+
+    // Demo administrator account
+
+    if (email === "admin@athlora.com" && password === "Admin123") {
+
+        currentUser = {
+            name: "ATHLORA Admin",
+            email: email,
+            role: "admin"
+        };
+
+        alert("Welcome Admin!");
+
+        updateNavigation();
+        showPage("dashboard");
+
+        return;
+    }
+
+    // Check registered student accounts
+
+    const students = getStudents();
+
+    const student = students.find(user =>
+        user.email === email && user.password === password
+    );
+
+    if (student) {
+
+        currentUser = {
+            name: student.name,
+            email: student.email,
+            role: "student",
+            sport: student.sport,
+            package: student.package,
+            gender: student.gender
+        };
+
+        alert("Welcome to ATHLORA, " + student.name + "!");
+
+        updateNavigation();
+        showPage("dashboard");
+
+    } else {
+
+        alert("Incorrect email or password. Please check your details.");
+
+    }
+
+}
+
+function socialLogin(provider) {
+
+    alert(
+        provider + " sign-in requires an OAuth provider setup " +
+        "and Firebase Authentication configuration."
+    );
+
+}
+
+
+function logout() {
+
+    currentUser = null;
+
+    updateNavigation();
+
+    showPage("home");
+
+    alert("You have logged out.");
+
+}
+
+
+/* ==============================
+   DASHBOARD
+============================== */
+
+function updateDashboard() {
+
+    if (!currentUser) return;
+
+    document.getElementById("welcomeMessage").textContent =
+        "Welcome, " + currentUser.name + "!";
+
+    document.getElementById("accountInfo").textContent =
+        currentUser.email;
+
+    document.getElementById("studentSport").textContent =
+        currentUser.sport || "Not selected";
+
+    document.getElementById("studentPackage").textContent =
+        currentUser.package || "Not selected";
+
+    const adminDashboard =
+        document.getElementById("adminDashboard");
+
+    adminDashboard.classList.toggle(
+        "hidden",
+        currentUser.role !== "admin"
+    );
+
+    if (currentUser.role === "admin") {
+
+        const students = getStudents();
+
+        document.getElementById("dashboardStats").textContent =
+            students.length;
+
+    }
+}
+
+
+/* ==============================
+   STUDENT DATA
+============================== */
+
+function getStudents() {
+
+    return JSON.parse(
+        localStorage.getItem("athloraStudents") || "[]"
+    );
+
+}
+
+
+function saveUsers(students) {
+
+    localStorage.setItem(
+        "athloraStudents",
+        JSON.stringify(students)
+    );
+
+}
+// ADMIN ADD STUDENT
+function adminAddStudent(event) {
+    event.preventDefault();
+
+    if (!currentUser || currentUser.role !== "admin") {
+        alert("Only Admin can add students.");
+        return;
+    }
+
+    const name = document.getElementById("adminStudentName").value.trim();
+    const email = document.getElementById("adminStudentEmail").value.trim().toLowerCase();
+    const password = document.getElementById("adminStudentPassword").value;
+    const gender = document.getElementById("adminStudentGender").value;
+    const sport = document.getElementById("adminStudentSport").value;
+    const packageName = document.getElementById("adminStudentPackage").value;
+
+    if (password.length < 6) {
+        alert("Password must contain at least 6 characters.");
+        return;
+    }
+
+    const students = getStudents();
+
+    if (students.some(student => student.email === email)) {
+        alert("This email is already registered!");
+        return;
+    }
+
+    students.push({
+        name: name,
+        email: email,
+        password: password,
+        gender: gender,
+        sport: sport,
+        package: packageName,
+        role: "student"
+    });
+
+    saveUsers(students);
+    document.getElementById("adminAddStudentForm").reset();
+    renderStudents();
+
+    alert(name + " has been added successfully!");
+}
+
+
+/* ==============================
+   ATTENDANCE
+============================== */
+
+function loadAttendance() {
+
+    if (!currentUser || currentUser.role !== "admin") {
+        alert("Only administrators can manage attendance.");
+        return;
+    }
+
+    const date = document.getElementById("attendanceDate").value;
+
+    const sport = document.getElementById("attendanceSport").value;
+
+    const students = getStudents().filter(student => {
+
+        const genderMatch =
+            student.gender === "Boys" ||
+            student.gender === "Girls";
+
+        const sportMatch =
+            sport === "All" || student.sport === sport;
+
+        return genderMatch && sportMatch;
+
+    });
+
+    const boys = students.filter(s => s.gender === "Boys");
+    const girls = students.filter(s => s.gender === "Girls");
+
+    const savedAttendance = JSON.parse(
+        localStorage.getItem("athloraAttendance") || "{}"
+    );
+
+    const dayRecords = savedAttendance[date] || {};
+
+    document.getElementById("boysAttendance").innerHTML =
+        boys.map(student => attendanceRow(student, dayRecords)).join("")
+        || `<tr><td colspan="3">No boys registered.</td></tr>`;
+
+    document.getElementById("girlsAttendance").innerHTML =
+        girls.map(student => attendanceRow(student, dayRecords)).join("")
+        || `<tr><td colspan="3">No girls registered.</td></tr>`;
+
+}
+
+
+function attendanceRow(student, records) {
+
+    const status = records[student.email] || "Present";
+
+    return `
+        <tr>
+            <td>${student.name}</td>
+            <td>${student.sport}</td>
+
+            <td>
+                <select class="attendance-status"
+                    data-email="${student.email}">
+
+                    <option value="Present"
+                        ${status === "Present" ? "selected" : ""}>
+                        Present
+                    </option>
+
+                    <option value="Absent"
+                        ${status === "Absent" ? "selected" : ""}>
+                        Absent
+                    </option>
+
+                </select>
+            </td>
+        </tr>
+    `;
+}
+
+
+function saveAttendance() {
+
+    if (!currentUser || currentUser.role !== "admin") {
+        alert("Access denied.");
+        return;
+    }
+
+    const date = document.getElementById("attendanceDate").value;
+
+    if (!date) {
+        alert("Please select an attendance date.");
+        return;
+    }
+
+    const records = JSON.parse(
+        localStorage.getItem("athloraAttendance") || "{}"
+    );
+
+    records[date] = records[date] || {};
+
+    document.querySelectorAll(".attendance-status").forEach(select => {
+
+        records[date][select.dataset.email] = select.value;
+
+    });
+
+    localStorage.setItem(
+        "athloraAttendance",
+        JSON.stringify(records)
+    );
+
+    alert("Attendance saved in this browser.");
+
+}
+
+
+/* ==============================
+   STUDENT MANAGEMENT
+============================== */
+function renderStudents() {
+
+    if (!currentUser || currentUser.role !== "admin") return;
+
+    const search = document.getElementById("studentSearch")
+        .value.toLowerCase();
+
+    const sportFilter = document.getElementById("studentFilter").value;
+
+    const students = getStudents().filter(student => {
+
+        const matchesName =
+            student.name.toLowerCase().includes(search);
+
+        const matchesSport = currentSport
+            ? student.sport === currentSport
+            : sportFilter === "All" || student.sport === sportFilter;
+
+        return matchesName && matchesSport;
+
+    });
+
+    document.getElementById("studentTable").innerHTML =
+        students.map(student => `
+
+            <tr>
+                <td>${student.name}</td>
+                <td>${student.email}</td>
+                <td>${student.sport}</td>
+                <td>${student.package}</td>
+                <td>
+                    <button class="btn"
+                        onclick="viewStudent('${student.email}')">
+                        View
+                    </button>
+                </td>
+            </tr>
+
+        `).join("")
+        || `<tr><td colspan="5">No students found.</td></tr>`;
+}
+function viewStudent(email) {
+
+    if (!currentUser || currentUser.role !== "admin") return;
+
+    const student = getStudents().find(s => s.email === email);
+
+    if (!student) return;
+
+    document.getElementById("studentReport").classList.remove("hidden");
+
+    document.getElementById("studentReport").innerHTML = `
+        <div class="report-card" style="margin-top:25px;">
+            <h3>${student.name}</h3>
+            <p>Email: ${student.email}</p>
+            <p>Sport: ${student.sport}</p>
+            <p>Package: ${student.package}</p>
+            <p>Gender: ${student.gender}</p>
+        </div>
+    `;
+
+}
+function loadPerformanceStudents() {
+
+    const select = document.getElementById("performanceStudent");
+
+    if (!select) return;
+
+    const students = getStudents();
+
+    select.innerHTML = '<option value="">Select a student</option>';
+
+    students.forEach(student => {
+
+        const option = document.createElement("option");
+
+        option.value = student.email;
+        option.textContent = student.name + " - " + student.sport;
+
+        select.appendChild(option);
+
+    });
+
+}
+
+
+/* ==============================
+   PERFORMANCE REPORTS
+============================== */
+
+function renderReports() {
+
+    if (!currentUser || currentUser.role !== "admin") return;
+
+    const students = getStudents();
+
+    const performances = JSON.parse(
+        localStorage.getItem("athloraPerformance") || "[]"
+    );
+
+    const attendance = JSON.parse(
+        localStorage.getItem("athloraAttendance") || "{}"
+    );
+
+    const attendanceRecords = Object.values(attendance)
+        .flatMap(day => Object.values(day));
+
+    const present = attendanceRecords.filter(
+        status => status === "Present"
+    ).length;
+
+    const absent = attendanceRecords.filter(
+        status => status === "Absent"
+    ).length;
+
+    const attendanceRate = attendanceRecords.length
+        ? Math.round(present / attendanceRecords.length * 100)
+        : 0;
+
+    const average = performances.length
+        ? Math.round(
+            performances.reduce((sum, p) => sum + p.score, 0)
+            / performances.length
+        )
+        : 0;
+
+    document.getElementById("reportStudents").textContent =
+        students.length;
+
+    document.getElementById("reportPresent").textContent =
+        attendanceRate + "%";
+
+    document.getElementById("reportPerformance").textContent =
+        average + "%";
+
+    document.getElementById("reportAbsent").textContent =
+        absent;
+
+    document.getElementById("attendancePercent").textContent =
+        attendanceRate + "%";
+
+    document.getElementById("performancePercent").textContent =
+        average + "%";
+
+    document.getElementById("attendanceDonut").style.background =
+        `conic-gradient(var(--green) 0 ${attendanceRate}%, var(--sage) ${attendanceRate}% 100%)`;
+
+    document.getElementById("performanceDonut").style.background =
+        `conic-gradient(var(--gold) 0 ${average}%, #eee8d8 ${average}% 100%)`;
+
+    const chart = document.getElementById("performanceChart");
+
+    chart.innerHTML = performances.length
+        ? performances.slice(-7).map(record => `
+            <div class="bar-item">
+                <div class="bar"
+                     style="height:${record.score}%;">
+                </div>
+                <small>${record.name.slice(0, 8)}</small>
+            </div>
+        `).join("")
+        : `<div class="empty-state">No performance records yet.</div>`;
+
+}
+
+
+// SPORT SPECIFIC REPORTS
+function renderSportReports(sport) {
+
+    if (!currentUser || currentUser.role !== "admin") return;
+
+    const students = getStudents().filter(
+        student => student.sport === sport
+    );
+
+    const performances = JSON.parse(
+        localStorage.getItem("athloraPerformance") || "[]"
+    ).filter(record => record.sport === sport);
+
+    const attendance = JSON.parse(
+        localStorage.getItem("athloraAttendance") || "{}"
+    );
+
+    const studentEmails = students.map(student => student.email);
+
+    const attendanceRecords = Object.values(attendance)
+        .flatMap(day => Object.entries(day))
+        .filter(record => studentEmails.includes(record[0]))
+        .map(record => record[1]);
+
+    const present = attendanceRecords.filter(
+        status => status === "Present"
+    ).length;
+
+    const absent = attendanceRecords.filter(
+        status => status === "Absent"
+    ).length;
+
+    const rate = attendanceRecords.length
+        ? Math.round(present / attendanceRecords.length * 100)
+        : 0;
+
+    const average = performances.length
+        ? Math.round(
+            performances.reduce((sum, p) => sum + p.score, 0)
+            / performances.length
+        )
+        : 0;
+
+    document.getElementById("reportStudents").textContent = students.length;
+    document.getElementById("reportPresent").textContent = rate + "%";
+    document.getElementById("reportPerformance").textContent = average + "%";
+    document.getElementById("reportAbsent").textContent = absent;
+
+    document.getElementById("attendancePercent").textContent = rate + "%";
+    document.getElementById("performancePercent").textContent = average + "%";
+
+    document.getElementById("attendanceDonut").style.background =
+        `conic-gradient(var(--green) 0 ${rate}%, var(--sage) ${rate}% 100%)`;
+
+    document.getElementById("performanceDonut").style.background =
+        `conic-gradient(var(--gold) 0 ${average}%, #eee8d8 ${average}% 100%)`;
+
+    const chart = document.getElementById("performanceChart");
+
+    chart.innerHTML = performances.length
+        ? performances.slice(-7).map(record => `
+            <div class="bar-item">
+                <div class="bar" style="height:${record.score}%;"></div>
+                <small>${record.name.slice(0, 8)}</small>
+            </div>
+        `).join("")
+        : `<div class="empty-state">No performance records for ${sport} yet.</div>`;
+}
+
+function savePerformance(event) {
+
+    event.preventDefault();
+
+    if (!currentUser || currentUser.role !== "admin") {
+        alert("Only admin can save performance.");
+        return;
+    }
+
+    const email = document.getElementById("performanceStudent").value;
+
+    const student = getStudents().find(
+        s => s.email === email
+    );
+
+    if (!student) {
+        alert("Please select a student.");
+        return;
+    }
+
+    const score = Number(
+        document.getElementById("performanceScore").value
+    );
+
+    const performance = {
+        email: student.email,
+        name: student.name,
+        sport: student.sport,
+        score: score,
+        strengths: document.getElementById("performanceStrengths").value,
+        improve: document.getElementById("performanceImprove").value,
+        feedback: document.getElementById("coachFeedback").value,
+        date: new Date().toISOString()
+    };
+
+    const performances = JSON.parse(
+        localStorage.getItem("athloraPerformance") || "[]"
+    );
+
+    performances.push(performance);
+
+    localStorage.setItem(
+        "athloraPerformance",
+        JSON.stringify(performances)
+    );
+
+    document.getElementById("performanceForm").reset();
+
+    renderReports();
+
+    if (typeof currentSport !== "undefined" && currentSport) {
+        renderSportReports(currentSport);
+    }
+
+    alert("Student performance saved successfully!");
+}
+
+/* ==============================
+   ATHLETE PROGRESS PASSPORT
+============================== */
+
+function loadPassportStudents() {
+
+    if (!currentUser || currentUser.role !== "admin") {
+        return;
+    }
+
+    const select = document.getElementById("passportStudent");
+
+    if (!select) return;
+
+    const students = getStudents();
+
+    select.innerHTML = '<option value="">Select a student</option>';
+
+    students.forEach(student => {
+
+        const option = document.createElement("option");
+
+        option.value = student.email;
+
+        option.textContent =
+            student.name + " - " + student.sport;
+
+        select.appendChild(option);
+
+    });
+}
+
+
+function loadPassport() {
+
+    if (!currentUser || currentUser.role !== "admin") {
+        alert("Only admin can view Athlete Passports.");
+        return;
+    }
+
+    const email = document.getElementById("passportStudent").value;
+
+    if (!email) {
+        alert("Please select a student first.");
+        return;
+    }
+
+    const student = getStudents().find(
+        s => s.email === email
+    );
+
+    if (!student) {
+        alert("Student not found.");
+        return;
+    }
+
+    const performances = JSON.parse(
+        localStorage.getItem("athloraPerformance") || "[]"
+    ).filter(record => record.email === email);
+
+    const attendance = JSON.parse(
+        localStorage.getItem("athloraAttendance") || "{}"
+    );
+
+    // Calculate performance average
+
+    const average = performances.length
+        ? Math.round(
+            performances.reduce(
+                (sum, record) => sum + Number(record.score), 0
+            ) / performances.length
+        )
+        : 0;
+
+    // Calculate student attendance
+
+    let present = 0;
+    let total = 0;
+
+    Object.values(attendance).forEach(day => {
+
+        if (day && typeof day === "object") {
+
+            const status = day[email];
+
+            if (status === "Present" || status === "Absent") {
+
+                total++;
+
+                if (status === "Present") {
+                    present++;
+                }
+
+            }
+
+        }
+
+    });
+
+    const attendanceRate = total
+        ? Math.round((present / total) * 100)
+        : 0;
+
+    // Student information
+
+    document.getElementById("passportName").textContent =
+        student.name;
+
+    document.getElementById("passportSport").textContent =
+        "Sport: " + student.sport;
+
+    document.getElementById("passportPackage").textContent =
+        "Package: " + (student.package || "Not assigned");
+
+    document.getElementById("passportAvatar").textContent =
+        student.name.charAt(0).toUpperCase();
+
+    // Statistics
+
+    document.getElementById("passportPerformance").textContent =
+        average + "%";
+
+    document.getElementById("passportAttendance").textContent =
+        attendanceRate + "%";
+
+    document.getElementById("passportAssessments").textContent =
+        performances.length;
+
+    // Latest strengths and improvement areas
+
+    const latest = performances[performances.length - 1];
+
+    document.getElementById("passportStrengths").textContent =
+        latest && latest.strengths
+            ? latest.strengths
+            : "No records yet.";
+
+    document.getElementById("passportImprove").textContent =
+        latest && latest.improve
+            ? latest.improve
+            : "No records yet.";
+
+    // Performance history
+
+    const history = document.getElementById("passportHistory");
+
+    history.innerHTML = performances.length
+        ? performances.map(record => `
+            <div class="passport-history-item">
+                <span>${new Date(record.date).toLocaleDateString()}</span>
+                <strong>${record.score}%</strong>
+            </div>
+        `).join("")
+        : "No performance records yet.";
+
+    // Achievement badges
+
+    const badges = [];
+
+    if (average >= 90) {
+        badges.push("🏆 Outstanding Athlete");
+    }
+
+    if (attendanceRate >= 90 && total > 0) {
+        badges.push("⭐ Attendance Champion");
+    }
+
+    if (performances.length >= 3) {
+        badges.push("🥇 Dedicated Athlete");
+    }
+
+    document.getElementById("passportBadges").innerHTML =
+        badges.length
+            ? badges.map(badge =>
+                `<span class="passport-badge">${badge}</span>`
+              ).join("")
+            : "Keep training to earn achievements!";
+
+    // Show Passport
+
+    document.getElementById("passportContent").style.display =
+        "block";
+
+}
+
+/* ==============================
+   ATHLORA CERTIFICATE GENERATOR
+============================== */
+
+function loadCertificateStudents() {
+
+    if (!currentUser || currentUser.role !== "admin") {
+        return;
+    }
+
+    const select = document.getElementById("certificateStudent");
+
+    if (!select) return;
+
+    const students = getStudents();
+
+    select.innerHTML = '<option value="">Select a student</option>';
+
+    students.forEach(student => {
+
+        const option = document.createElement("option");
+
+        option.value = student.email;
+        option.textContent = student.name + " - " + student.sport;
+
+        select.appendChild(option);
+
+    });
+
+}
+
+
+function generateCertificate() {
+
+    if (!currentUser || currentUser.role !== "admin") {
+        alert("Only admin can generate certificates.");
+        return;
+    }
+
+    const email = document.getElementById("certificateStudent").value;
+    const title = document.getElementById("certificateTitle").value.trim();
+    const date = document.getElementById("certificateDate").value;
+
+    if (!email || !title || !date) {
+        alert("Please complete all certificate details.");
+        return;
+    }
+
+    const student = getStudents().find(s => s.email === email);
+
+    if (!student) {
+        alert("Student not found.");
+        return;
+    }
+
+    document.getElementById("certificateName").textContent =
+        student.name;
+
+    document.getElementById("certificateSport").textContent =
+        student.sport;
+
+    document.getElementById("certificateAchievement").textContent =
+        title;
+
+    document.getElementById("certificateAwardDate").textContent =
+        "Awarded on " + new Date(date + "T00:00:00").toLocaleDateString();
+
+    document.getElementById("certificateResult").style.display =
+        "block";
+
+}
+
+
+
+/* ==============================
+   PARENT REPORT
+============================== */
+
+function generateParentReport() {
+
+    if (!currentUser || currentUser.role !== "admin") {
+        alert("Only administrators can generate parent reports.");
+        return;
+    }
+
+    const email = document.getElementById("parentReportStudent").value;
+
+    const student = getStudents().find(s => s.email === email);
+
+    if (!student) {
+        alert("Please select a student.");
+        return;
+    }
+
+    const performances = JSON.parse(
+        localStorage.getItem("athloraPerformance") || "[]"
+    ).filter(p => p.email === email);
+
+    const allAttendance = JSON.parse(
+        localStorage.getItem("athloraAttendance") || "{}"
+    );
+
+    let present = 0;
+    let total = 0;
+
+    Object.values(allAttendance).forEach(day => {
+
+        if (day[email]) {
+
+            total++;
+
+            if (day[email] === "Present") {
+                present++;
+            }
+
+        }
+
+    });
+
+    const attendancePercent = total
+        ? Math.round(present / total * 100)
+        : 0;
+
+    const latest = performances[performances.length - 1];
+
+    document.getElementById("parentReportPreview").innerHTML = `
+
+        <div class="report-card" id="printableParentReport">
+
+            <h2 style="color:var(--green);">ATHLORA</h2>
+
+            <h3>Student Progress Report</h3>
+
+            <hr style="margin:15px 0;">
+
+            <p><strong>Student:</strong> ${student.name}</p>
+            <p><strong>Sport:</strong> ${student.sport}</p>
+            <p><strong>Package:</strong> ${student.package}</p>
+
+            <br>
+
+            <p><strong>Attendance:</strong> ${attendancePercent}%</p>
+
+            <p><strong>Performance Score:</strong>
+                ${latest ? latest.score + "%" : "No score yet"}
+            </p>
+
+            <p><strong>Strengths:</strong>
+                ${latest ? latest.strengths : "Not recorded"}
+            </p>
+
+            <p><strong>Areas to Improve:</strong>
+                ${latest ? latest.improve : "Not recorded"}
+            </p>
+
+            <p><strong>Coach Feedback:</strong>
+                ${latest ? latest.feedback : "Not recorded"}
+            </p>
+
+            <br>
+
+            <p style="color:var(--muted);">
+                Generated by ATHLORA Sports Academy.
+            </p>
+
+        </div>
+
+    `;
+
+}
+
+
+function downloadParentPDF() {
+
+    const report = document.getElementById("printableParentReport");
+
+    if (!report) {
+        alert("Generate a parent report first.");
+        return;
+    }
+
+    window.print();
+
+}
+
+
+function downloadReport() {
+
+    if (!currentUser || currentUser.role !== "admin") return;
+
+    renderReports();
+
+    window.print();
+
+}
+
+
+function emailParentReport() {
+
+    const parentEmail = document.getElementById("parentEmail").value;
+
+    if (!parentEmail) {
+        alert("Please enter the parent's email address.");
+        return;
+    }
+
+    alert(
+        "The report preview is ready. To send reports automatically, " +
+        "connect a secure email service or Firebase Cloud Function."
+    );
+
+}
+
+
+/* ==============================
+   INITIAL SETUP
+============================== */
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    const dateInput = document.getElementById("attendanceDate");
+
+    if (dateInput) {
+        dateInput.value = new Date().toISOString().split("T")[0];
+    }
+
+    renderSports();
+
+    updateCalculator();
+
+    updateNavigation();
+
+});
+// CURRENT SPORTS DEPARTMENT
+let currentSport = "";
+
+// OPEN A SPORTS DASHBOARD
+function openSportDashboard(sport) {
+    currentSport = sport;
+
+    document.querySelector(".sports-department-grid").classList.add("hidden");
+
+    document.getElementById("sportDashboard").classList.remove("hidden");
+
+    document.getElementById("departmentTitle").innerText =
+        sport + " Department Dashboard";
+}
+
+// CLOSE SPORTS DASHBOARD
+function closeSportDashboard() {
+    document.getElementById("sportDashboard").classList.add("hidden");
+
+    document.querySelector(".sports-department-grid").classList.remove("hidden");
+
+    document.getElementById("sportSectionContent").innerHTML = "";
+
+    currentSport = "";
+}
+
+// OPEN DEPARTMENT SECTIONS
+function showSportSection(section) {
+
+    if (section.toLowerCase() === "attendance") {
+        showPage("attendance");
+
+        document.getElementById("attendanceSport").value = currentSport;
+        loadAttendance();
+        return;
+    }
+
+    if (section.toLowerCase() === "reports") {
+        showPage("reports");
+        renderSportReports(currentSport);
+        return;
+    }
+
+    if (section.toLowerCase() === "homework") {
+        showPage("homework");
+        return;
+    }
+
+    if (section.toLowerCase() === "students") {
+        showPage("students");
+        return;
+    }
+}
+
+</script>
+
+</body>
+</html>
